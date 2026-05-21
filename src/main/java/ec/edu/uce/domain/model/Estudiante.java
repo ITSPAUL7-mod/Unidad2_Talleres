@@ -21,7 +21,7 @@ public class Estudiante {
     @SequenceGenerator(name = "seq_estudiante_generador",
      sequenceName = "seq_estudiante", allocationSize = 1)
     @GeneratedValue(strategy = GenerationType.SEQUENCE,
-         generator = "seq_estudiante_generado")
+         generator = "seq_estudiante_generador")
     @Column(name = "estu_id")
     private Integer id;
     
@@ -66,6 +66,12 @@ public class Estudiante {
     }
     public void setGenero(String genero) {
         this.genero = genero;
+    }
+
+    @Override
+    public String toString() {
+        return "Estudiante [id=" + id + ", nombre=" + nombre + ", apellido=" + apellido + ", genero=" + genero
+                + ", fechaNacimiento=" + fechaNacimiento + "]";
     }
 
     

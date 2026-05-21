@@ -7,9 +7,9 @@ INSERT INTO estudiante (
     )
 
 VALUES(
-    nextval('seq_estudiante_generado'),
+    1,
     'Paul',
-    'Perez', 
-    'F', 
-    '2009-09-26' 
+    'Aguas', 
+    'M', 
+    '2003-09-26' 
     );
