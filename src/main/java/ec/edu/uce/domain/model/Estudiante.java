@@ -16,6 +16,7 @@ import jakarta.persistence.Table;
 @Table(name = "estudiante")
 public class Estudiante {
 
+    //
     //prefijo que identifica a la tabla
     @Id
     @SequenceGenerator(name = "seq_estudiante_generador",
@@ -24,6 +25,9 @@ public class Estudiante {
          generator = "seq_estudiante_generador")
     @Column(name = "estu_id")
     private Integer id;
+
+    @Column(name = "estu_cedula")
+    private String cedula;
     
     @Column(name = "estu_nombre")
     private String nombre;
@@ -68,10 +72,17 @@ public class Estudiante {
         this.genero = genero;
     }
 
+    public String getCedula() {
+        return cedula;
+    }
+    public void setCedula(String cedula) {
+        this.cedula = cedula;
+    }
+
     @Override
     public String toString() {
-        return "Estudiante [id=" + id + ", nombre=" + nombre + ", apellido=" + apellido + ", genero=" + genero
-                + ", fechaNacimiento=" + fechaNacimiento + "]";
+        return "Estudiante [id=" + id + ", cedula=" + cedula + ", nombre=" + nombre + ", apellido=" + apellido
+                + ", genero=" + genero + ", fechaNacimiento=" + fechaNacimiento + "]";
     }
 
     

@@ -1,12 +1,17 @@
 package ec.edu.uce.infrastructure.repository;
 
+import java.util.List;
+
 import ec.edu.uce.domain.model.Estudiante;
+import ec.edu.uce.domain.repository.EstudianteRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 import jakarta.transaction.Transactional;
 
 @ApplicationScoped
+//Sirve para garantizar la integridad de la base de datos por ejemplo: guardar, eliminar y actualizar los datos
 @Transactional
 public class EstudianteRepositoryImpl implements EstudianteRepository {
 
@@ -47,4 +52,50 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
 
     }
 
+
+    //1.1 TypedQuery
+     @Override
+    public List<Estudiante> seleccionarEstudiantes() {
+
+        TypedQuery<Estudiante> query =
+                em.createQuery(
+                        "SELECT e FROM Estudiante e",
+                        Estudiante.class
+                );
+        
+
+        return query.getResultList();
+    }
+
+     @Override
+     public List<Estudiante> seleccionarPorNombre(String nombre) {
+       
+        //los dos puntos : nos ayudan lo que viene despues es el nombre de la variable
+         TypedQuery<Estudiante> query =
+                em.createQuery(
+                        "SELECT e FROM Estudiante e WHERE e.nombre = :nombre1",
+                        Estudiante.class
+                );
+                query.setParameter("nombre1", nombre);
+        return query.getResultList();
+    
+    }
+
+    @Override
+    public Estudiante seleccionarPorCedula(String cedula) {
+        
+        TypedQuery<Estudiante> query =
+                em.createQuery(
+                    "SELECT e FROM Estudiante e WHERE e.cedula = :cedula1 ", 
+                    Estudiante.class);
+                query.setParameter("cedula1", cedula);
+
+    //solo va a retornar solo 1 registro y si hay 2 salta una excepcion 
+        //return query.getSingleResult();
+        return query.getResultList().getFirst();
+    }
+
+    
+
+    //Ejemplo con buscar con cedula
 }

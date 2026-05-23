@@ -1,7 +1,9 @@
 package ec.edu.uce.application.service;
 
+import java.util.List;
+
 import ec.edu.uce.domain.model.Estudiante;
-import ec.edu.uce.infrastructure.repository.EstudianteRepository;
+import ec.edu.uce.domain.repository.EstudianteRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 
@@ -35,6 +37,18 @@ public class EstudianteService {
 
         this.estudianteRepository.actualizar(estudiante);
 
+    }
+
+    public List<Estudiante> consultarEstudiantes() {
+        return estudianteRepository.seleccionarEstudiantes();
+    }
+
+    public List<Estudiante> consultarPorNombre(String nombre) {
+        return estudianteRepository.seleccionarPorNombre(nombre);
+    }
+
+    public Estudiante consultarPorCedula(String cedula) {
+        return this.estudianteRepository.seleccionarPorCedula(cedula);
     }
 
 
