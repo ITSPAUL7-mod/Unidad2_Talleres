@@ -55,14 +55,24 @@ public class Main {
             for (Estudiante e : estudiantesPorFecha) {
                 System.out.println(e);
             }
-*/
+
 
             System.out.println("\nContar Estudiantes...");
 
             Long estudiantes = estudianteService.consultarContador();
             
             System.out.println(estudiantes);
-            Quarkus.asyncExit();
+
+*/
+            System.out.println("\nConsultar Estudiantes por NativeQUERY...");
+
+            List<Estudiante> estudiantes = estudianteService.consultarTodosNative();
+
+            for (Estudiante e : estudiantes) {
+                System.out.println(e);
+            }
+
+
             return 0;
         }
     }

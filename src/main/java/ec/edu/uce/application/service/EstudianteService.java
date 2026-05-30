@@ -15,26 +15,26 @@ public class EstudianteService {
     @Inject
     private EstudianteRepository estudianteRepository;
 
-    public void guardar(Estudiante estudiante){
+    public void guardar(Estudiante estudiante) {
 
         this.estudianteRepository.crear(estudiante);
 
     }
 
-    public void eliminar(Integer id){
+    public void eliminar(Integer id) {
 
-        this.estudianteRepository.eliminar(id);;
+        this.estudianteRepository.eliminar(id);
+        ;
 
     }
 
-    public Estudiante buscarPorId(Integer id){
+    public Estudiante buscarPorId(Integer id) {
 
         return this.estudianteRepository.seleccionar(id);
 
     }
 
-    
-    public void actualizar(Estudiante estudiante){
+    public void actualizar(Estudiante estudiante) {
 
         this.estudianteRepository.actualizar(estudiante);
 
@@ -52,24 +52,29 @@ public class EstudianteService {
         return this.estudianteRepository.seleccionarPorCedula(cedula);
     }
 
-    public List<Estudiante> consultarPorGenero(String genero){
+    public List<Estudiante> consultarPorGenero(String genero) {
         return estudianteRepository.seleccionarPorGenero(genero);
 
     }
 
-    public List<Estudiante> consultarPorGeneroTyped(String genero){
+    public List<Estudiante> consultarPorGeneroTyped(String genero) {
         return estudianteRepository.seleccionarPorGeneroTyped(genero);
 
     }
 
-    public List<Estudiante> consultarPorFechas(LocalDate fechaInicio, LocalDate fechaFin){
+    public List<Estudiante> consultarPorFechas(LocalDate fechaInicio, LocalDate fechaFin) {
         return estudianteRepository.seleccionarPorRangoFechas(fechaInicio, fechaFin);
 
     }
 
-    public Long consultarContador(){
+    public Long consultarContador() {
         return estudianteRepository.seleccionarContar();
     }
 
+    public List<Estudiante> consultarTodosNative() {
+
+        return estudianteRepository.seleccionarTodosNative();
+
+    }
 
 }
