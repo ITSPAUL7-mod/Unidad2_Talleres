@@ -25,14 +25,44 @@ public class Main {
         @Override
         public int run(String... args) throws Exception {
 
-            System.out.println("Conexion a la base de datos POSTGRES!");
+            System.out.println("Conexión a la base de datos POSTGRES!");
+/* 
+            // NamedQuery
+            System.out.println("\nBusca estudiantes por género (NamedQuery):");
 
-            System.out.println("Busca estudiante por su cedula:");
+            List<Estudiante> estudiantes = estudianteService.consultarPorGenero("M");
 
-            Estudiante estudiantes =
-                    estudianteService.consultarPorCedula("1787897851");
+            for (Estudiante e : estudiantes) {
+                System.out.println(e);
+            }
 
-            System.out.println(estudiantes.toString());
+            // TypedQuery
+            System.out.println("\nBusca estudiantes por género (TypedQuery):");
+
+            List<Estudiante> estudiantesTyped = estudianteService.consultarPorGeneroTyped("F");
+
+            for (Estudiante e : estudiantesTyped) {
+                System.out.println(e);
+            }
+
+            System.out.println("\nBuscar estudiantes por rango de fechas:");
+
+            LocalDate fechaInicio = LocalDate.of(2003, 1, 1);
+            LocalDate fechaFin = LocalDate.of(2005, 12, 31);
+
+            List<Estudiante> estudiantesPorFecha = estudianteService.consultarPorFechas(fechaInicio, fechaFin);
+
+            for (Estudiante e : estudiantesPorFecha) {
+                System.out.println(e);
+            }
+*/
+
+            System.out.println("\nContar Estudiantes...");
+
+            Long estudiantes = estudianteService.consultarContador();
+            
+            System.out.println(estudiantes);
+            Quarkus.asyncExit();
             return 0;
         }
     }
