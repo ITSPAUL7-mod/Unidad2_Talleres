@@ -26,53 +26,58 @@ public class Main {
         public int run(String... args) throws Exception {
 
             System.out.println("Conexión a la base de datos POSTGRES!");
-/* 
-            // NamedQuery
-            System.out.println("\nBusca estudiantes por género (NamedQuery):");
 
-            List<Estudiante> estudiantes = estudianteService.consultarPorGenero("M");
+            //CriteriAPIQuery
+            System.out.println("Consultar Estudiantes por CriteriaAPIQuery...");
 
-            for (Estudiante e : estudiantes) {
-                System.out.println(e);
-            }
-
-            // TypedQuery
-            System.out.println("\nBusca estudiantes por género (TypedQuery):");
-
-            List<Estudiante> estudiantesTyped = estudianteService.consultarPorGeneroTyped("F");
-
-            for (Estudiante e : estudiantesTyped) {
-                System.out.println(e);
-            }
-
-            System.out.println("\nBuscar estudiantes por rango de fechas:");
-
-            LocalDate fechaInicio = LocalDate.of(2003, 1, 1);
-            LocalDate fechaFin = LocalDate.of(2005, 12, 31);
-
-            List<Estudiante> estudiantesPorFecha = estudianteService.consultarPorFechas(fechaInicio, fechaFin);
-
-            for (Estudiante e : estudiantesPorFecha) {
-                System.out.println(e);
-            }
-
-
-            System.out.println("\nContar Estudiantes...");
-
-            Long estudiantes = estudianteService.consultarContador();
-            
-            System.out.println(estudiantes);
-
-*/
-            System.out.println("\nConsultar Estudiantes por NativeQUERY...");
-
-            List<Estudiante> estudiantes = estudianteService.consultarTodosNative();
+            List<Estudiante> estudiantes = estudianteService.consultarEstudiantesCriteria();
 
             for (Estudiante e : estudiantes) {
                 System.out.println(e);
             }
 
+            System.out.println("Consultar Estudiantes por NOMBRE por CriteriaAPIQuery...");
 
+            List<Estudiante> estudiantes1 = estudianteService.consultarPorNombreCriteria("Paul");
+
+            for (Estudiante e : estudiantes1) {
+                System.out.println(e);
+            }
+
+           //nombreapellido
+            System.out.println("Consulta Dinamica Nombre y Apellido CriteriaAPIQuery...");
+
+            List<Estudiante> estudiantes2 = estudianteService.consultarDinamicaCriteria("Paul", "Aguas");
+
+            for (Estudiante e : estudiantes2) {
+                System.out.println(e);
+            }
+           //nombrenull
+           System.out.println("Consulta Dinamica Nombre y null CriteriaAPIQuery...");
+
+            List<Estudiante> estudiantes3 = estudianteService.consultarDinamicaCriteria("Paul", null);
+
+            for (Estudiante e : estudiantes3) {
+                System.out.println(e);
+            }
+           //nullapellido
+
+           System.out.println("Consulta Dinamica null y Apellido CriteriaAPIQuery...");
+
+            List<Estudiante> estudiantes4 = estudianteService.consultarDinamicaCriteria(null, "Aguas");
+
+            for (Estudiante e : estudiantes4) {
+                System.out.println(e);
+            }
+           //nullnull
+           
+           System.out.println("Consulta Dinamica NULL CriteriaAPIQuery...");
+
+            List<Estudiante> estudiantes5 = estudianteService.consultarDinamicaCriteria(null, null);
+
+            for (Estudiante e : estudiantes5) {
+                System.out.println(e);
+            }
             return 0;
         }
     }

@@ -77,4 +77,16 @@ public class EstudianteService {
 
     }
 
+    public List<Estudiante> consultarEstudiantesCriteria() {
+        return estudianteRepository.seleccionarEstudiantesCriteria();
+    }
+
+    public List<Estudiante> consultarPorNombreCriteria(String nombre) {
+        return estudianteRepository.seleccionarPorNombreCriteria(nombre);
+    }
+
+    public List<Estudiante> consultarDinamicaCriteria(String nombre, String apellido) {
+        return estudianteRepository.seleccionarDinamicoCriteria(nombre, apellido);
+    }
+
 }
