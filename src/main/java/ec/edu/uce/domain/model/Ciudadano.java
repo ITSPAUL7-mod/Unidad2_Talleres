@@ -23,6 +23,7 @@ public class Ciudadano {
     private String nombre;
     @Column(name = "ciud_fecha_Nacimiento")
     private LocalDate fechaNacimiento;
+    
     public Integer getId() {
         return id;
     }

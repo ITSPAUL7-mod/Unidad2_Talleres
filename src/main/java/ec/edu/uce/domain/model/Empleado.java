@@ -2,6 +2,7 @@ package ec.edu.uce.domain.model;
 
 import java.time.LocalDate;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -30,7 +31,8 @@ public class Empleado {
     //Damos la entidad 1 a 1
     //Join 
     //Crear un metodo en el seervice para crear un ciudadano 
-    @OneToOne
+    //cuando voy yo a persistir el atributo para el CRUD
+    @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "empl_ciudadano")
     private Ciudadano ciudadano;
     public Integer getId() {
