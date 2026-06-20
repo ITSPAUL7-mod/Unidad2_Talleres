@@ -17,8 +17,14 @@ public class AlumnoRepositoryImpl implements AlumnoRepository {
     @Override
     public void crearAlumno(Alumno alumno) {
 
-        this.em.persist(em);
+        this.em.persist(alumno);
 
+    }
+
+    @Override
+    public Alumno consultarAlumnoPorId(String id) {
+
+       return this.em.find(Alumno.class, id);
     }
 
 }

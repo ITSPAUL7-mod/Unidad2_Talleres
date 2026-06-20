@@ -2,13 +2,13 @@ package ec.edu.uce.domain.model;
 
 import java.util.List;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
@@ -29,10 +29,8 @@ public class Materia {
     @Column(name = "mate_creditos")
     private Integer creditos;
 
-    @ManyToMany
-    @JoinTable(name = "alumno_materia", joinColumns = @JoinColumn(name = "alma_id_alumno"),
-    inverseJoinColumns = @JoinColumn(name = "alma_id_materia"))
-    private List<Materia> materias;
+    @ManyToMany(mappedBy = "materias", cascade = CascadeType.ALL, fetch =  FetchType.EAGER)
+    private List<Alumno> alumnos;
 
     public Integer getId() {
         return id;
@@ -63,12 +61,12 @@ public class Materia {
         return "Materia [id=" + id + ", nombre=" + nombre + ", creditos=" + creditos + "]";
     }
 
-    public List<Materia> getMaterias() {
-        return materias;
+    public List<Alumno> getAlumnos() {
+        return alumnos;
     }
 
-    public void setMaterias(List<Materia> materias) {
-        this.materias = materias;
+    public void setAlumnos(List<Alumno> alumnos) {
+        this.alumnos = alumnos;
     }
 
     

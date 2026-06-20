@@ -17,4 +17,8 @@ public class AlumnoService {
 
     }
 
+    public Alumno consultarPorId(String id){
+        return this.ai.consultarAlumnoPorId(id);
+    }
+
 }
